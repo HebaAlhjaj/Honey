@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Honey Lap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', serif;
+    }
+
+    body {
+      background-color: #4e2902;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #ffc107;
+      border-radius: 30px;
+      padding: 40px;
+      width: 90%;
+      max-width: 1400px;
+      position: relative;
+      overflow: hidden;
+      min-height: 10vh;
+      box-shadow: 0 0 25px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    nav .left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav .left img {
+      width: 50px;
+    }
+
+    nav .right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .search-bar {
+      border: none;
+      border-bottom: 1px solid black;
+      background: transparent;
+      padding: 5px;
+      outline: none;
+    }
+
+    .content {
+      max-width: 50%;
+      z-index: 2;
+      position: relative;
+    }
+
+    .content h1 {
+      font-size: 65px;
+      font-weight: bold;
+    }
+
+    .content p {
+      margin: 20px 0;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      border: 1px solid #000;
+      padding: 12px 25px;
+      border-radius: 20px;
+      background: transparent;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .price-tag {
+      background-color: #ffeb99;
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      border-radius: 20px;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      z-index: 2;
+    }
+
+    .price-tag img {
+      width: 50px;
+    }
+
+    .price-tag del {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .bee-image {
+      position: absolute;
+      right: 90px;
+      bottom: 0;
+      height: 700px;
+      z-index: 1;
+    }
+
+    .social {
+      position: absolute;
+      right: 30px;
+      bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .social img {
+      width: 20px;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin-top: 100px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .product {
+      background: #fff8d6;
+      padding: 20px;
+      border-radius: 20px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .product img {
+      width: 50px;
+      margin-bottom: 10px;
+    }
+
+    .product h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .product p {
+      font-size: 16px;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .content {
+        max-width: 100%;
+      }
+      .bee-image {
+        opacity: 0.2;
+      }
+      .products {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <nav>
+      <div class="left">
+        <img src="0.png" alt="Logo">
+        <a href="#">HOME</a>
+        <a href="#">ABOUT</a>
+        <a href="#">PRODUCTS</a>
+      </div>
+      <div class="right">
+        <input type="text" class="search-bar" placeholder="Search..." onkeyup="searchFunction()">
+        <img src="https://cdn-icons-png.flaticon.com/512/3917/3917754.png" width="20" alt="menu">
+      </div>
+    </nav>
+
+    <div class="content">
+      <h1>HONEY<br> LAP</h1>
+      <p>100% natural honey with rich taste and health benefits. <br>Perfect for daily use or sweetening.</p>
+      <button class="btn">MORE INFO</button>
+    </div>
+
+    <div class="products" id="product-list">
+      <div class="product" data-name="wild honey">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="Wild Honey">
+        <h3>Wild Honey</h3>
+        <p>$15</p>
+      </div>
+      <div class="product" data-name="lemon honey">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="Lemon Honey">
+        <h3>Lemon Honey</h3>
+        <p>$17</p>
+      </div>
+      <div class="product" data-name="organic honey">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="Organic Honey">
+        <h3>Organic Honey</h3>
+        <p>$18</p>
+      </div>
+    </div>
+
+    
+    <div class="social">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384014.png" alt="LinkedIn">
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram">
+      <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook">
+    </div>
+
+    <img class="bee-image" src="download-removebg-preview.png" alt="Bee">
+  </div>
+
+  <script>
+    function searchFunction() {
+      const value = document.querySelector('.search-bar').value.toLowerCase();
+      const products = document.querySelectorAll('.product');
+
+      products.forEach(product => {
+        const name = product.getAttribute('data-name').toLowerCase();
+        if (name.includes(value)) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
